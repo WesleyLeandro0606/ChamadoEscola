@@ -35,7 +35,8 @@ public class UsuarioView extends javax.swing.JFrame {
         model.addRow(new Object[]{
             u.getId(),
             u.getNome(),
-            u.getEmail()
+            u.getEmail(),
+            u.getSenha()
         });
     }
     }
@@ -82,13 +83,13 @@ public class UsuarioView extends javax.swing.JFrame {
 
         tblUsuario.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "ID", "NOME", "E-MAIL"
+                "ID", "NOME", "E-MAIL", "SENHA"
             }
         ));
         tblUsuario.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -210,8 +211,8 @@ public class UsuarioView extends javax.swing.JFrame {
                     .addComponent(btnExcluir)
                     .addComponent(btnLimpar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(75, 75, 75))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -241,7 +242,7 @@ public class UsuarioView extends javax.swing.JFrame {
         txtSenha.getText()
     );
 
-    JOptionPane.showMessageDialog(null, mensagem);
+   
     listarTabela();  // TODO add your handling code here:
     }//GEN-LAST:event_btnSalvarActionPerformed
 
@@ -256,7 +257,6 @@ public class UsuarioView extends javax.swing.JFrame {
         txtSenha.getText()
     );
 
-    JOptionPane.showMessageDialog(null, msg);
     listarTabela();
     }//GEN-LAST:event_btnEditarActionPerformed
 
@@ -265,7 +265,6 @@ int confirm = JOptionPane.showConfirmDialog(null, "Deseja excluir o usuário(a) 
         Long id = Long.parseLong(txtId.getText());
         if (confirm == JOptionPane.YES_OPTION) {
             String msg = controller.excluir(id);
-            JOptionPane.showMessageDialog(null, msg);
             listarTabela();
         } else {
             JOptionPane.showMessageDialog(null, "Operação cancelada!");
@@ -288,9 +287,9 @@ int linha = tblUsuario.getSelectedRow();
     txtId.setText(tblUsuario.getValueAt(linha, 0).toString());
     txtNome.setText(tblUsuario.getValueAt(linha, 1).toString());
     txtEmail.setText(tblUsuario.getValueAt(linha, 2).toString());
+    txtSenha.setText(tblUsuario.getValueAt(linha, 3).toString());
 
-    txtSenha.setText("");
-
+ 
     }//GEN-LAST:event_tblUsuarioMouseClicked
 
     private void btnListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListarActionPerformed

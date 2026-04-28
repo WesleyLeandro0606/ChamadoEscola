@@ -40,7 +40,7 @@ public class UsuarioService {
     public void excluir(Long id){
         dao.excluir(id);
     }
-    public Usuario buscarPorNome(String nome){
-        return dao.buscarPorNome(nome);
+    public Usuario buscarPorId(Long id){
+        return dao.buscarPorId(id);
     }
 }

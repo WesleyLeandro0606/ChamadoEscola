@@ -15,7 +15,7 @@ import java.util.List;
 public interface UsuarioDAO {
     void salvar (Usuario usuario);
     List<Usuario>listar();
-    Usuario buscarPorNome(String nome);
+    Usuario buscarPorId(Long id);
     void atualizar(Usuario usuario);
     void excluir(Long id);
     

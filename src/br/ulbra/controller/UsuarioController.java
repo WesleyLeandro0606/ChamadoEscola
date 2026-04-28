@@ -59,8 +59,8 @@ public class UsuarioController {
         }
     }
     
-    public Usuario buscarPorNome(String nome) {
-        return service.buscarPorNome(nome);
+    public Usuario buscarPorId(Long id) {
+        return service.buscarPorId(id);
     }
     
 }
